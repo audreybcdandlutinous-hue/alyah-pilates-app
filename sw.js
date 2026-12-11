@@ -1,6 +1,6 @@
 // Service worker minimal : garde l'appli disponible hors connexion (pages du studio).
-const CACHE = "alyah-v2";
-const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./logo.png"];
+const CACHE = "alyah-v3";
+const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./logo.png", "./img/salle.jpg", "./img/reformer.jpg", "./img/sol.jpg", "./img/yoga.jpg"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))));
 self.addEventListener("fetch", e => {

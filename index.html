@@ -44,17 +44,26 @@ background:var(--lime);color:#2b2d1a;font-weight:600;text-decoration:none;cursor
 .hello h1{color:#fff}.hello .muted{color:#e2e2d4}.tag{color:var(--lime2);font-weight:600;margin:2px 0 0;font-size:15px}
 .cta{background:var(--card);border-radius:28px;padding:22px;margin-top:14px}
 .cta>svg{width:44px;height:44px;fill:none;stroke:var(--matcha);stroke-width:1.7;stroke-linecap:round}
-.cta h2{margin-top:10px}.cta p{color:var(--soft);margin:8px 0 16px}
+.ctaimg{margin:-22px -22px 18px;height:190px;overflow:hidden}.ctaimg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}.cta{overflow:hidden}
+.cta h2{margin-top:0}.cta p{color:var(--soft);margin:8px 0 16px}
 .search{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 18px;border-radius:16px;background:var(--clay);text-decoration:none;font-weight:500}
 .search svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.search span{margin-left:auto;font-size:26px;line-height:1}
 .rowtitle{margin:26px 0 12px;font-size:22px}
 .carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
 .carousel::-webkit-scrollbar{display:none}
 .cc{flex:0 0 78%;max-width:300px;scroll-snap-align:start;border-radius:28px;overflow:hidden;background:var(--card);text-decoration:none;display:flex;flex-direction:column}
-.cc .art{height:150px;display:grid;place-items:center}.cc .art svg{width:80%;fill:currentColor;stroke:currentColor}
-.c1 .art{background:var(--olive);color:#2b2d1a}.c2 .art{background:var(--lime);color:#62633F}.c3 .art{background:#D5D4C2;color:#62633F}.c4 .art{background:#C5E07A;color:#62633F}
+.cc .art{height:170px;overflow:hidden;background:var(--clay)}.cc .art img{width:100%;height:100%;object-fit:cover;display:block}
 .cc b{display:block;font-size:20px;padding:16px 18px 0;color:var(--matcha)}.cc span{padding:4px 18px 0;color:var(--soft);font-size:14px;flex:1}
 .cc em{font-style:normal;margin:14px 18px 18px;min-height:46px;border-radius:999px;background:#2b2d1a;color:#fff;display:grid;place-items:center;font-weight:600}
+.photo{border-radius:28px;overflow:hidden;height:220px}.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.pcard{overflow:hidden}.pcard .ctaimg{margin:-18px -18px 16px;height:170px}
+.person{display:flex;gap:14px;align-items:center;margin-top:12px}.person img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}.person p{margin:2px 0 0;color:var(--soft);font-size:14px}
+details{border-top:1px solid var(--line);padding:4px 0}details:first-of-type{margin-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;list-style:none;gap:10px}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--matcha)}details[open] summary::after{content:"–"}
+details p{margin:0 0 10px;color:var(--soft)}
+.install{display:flex;gap:12px;align-items:center;background:var(--lime2);color:#2b2d1a;border-radius:20px;padding:12px 14px;margin-top:18px}
+.install img{width:44px;height:44px;border-radius:12px}.install p{margin:0;font-size:14px}.install .x{margin-left:auto;background:none;border:0;font-size:26px;min-width:44px;min-height:44px;cursor:pointer;color:#2b2d1a}
 .btn:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--matcha);outline-offset:2px}
 main{max-width:720px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 section.view{display:none}section.view.on{display:block;animation:in .35s ease}
@@ -90,7 +99,7 @@ section.view{display:none}section.view.on{display:block;animation:in .35s ease}
 .news p{margin:8px 0 0;white-space:pre-line}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
 background:var(--olive);padding-bottom:env(safe-area-inset-bottom)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;min-height:56px;border:0;background:none;color:#e2e2d4;font-size:12px;cursor:pointer;text-decoration:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;min-height:56px;border:0;background:none;color:#e2e2d4;font-size:11.5px;white-space:nowrap;cursor:pointer;text-decoration:none}
 .tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--lime2);font-weight:600}
 label{display:block;font-weight:500;margin-top:14px}
@@ -118,19 +127,24 @@ textarea{min-height:120px;resize:vertical}
       <div><p class="muted" style="margin:0">Alyah Pilates · Chaponost</p><h1>Bonjour !</h1><p class="tag">Bouger. Respirer. Se retrouver.</p></div>
     </div>
     <div class="cta">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <div class="ctaimg"><img src="img/salle.jpg" alt="La salle Reformer du studio Alyah, 12 Reformers"></div>
       <h2>Réservez votre prochain cours</h2>
       <p>Petits groupes, tous niveaux, séances de 60 minutes.</p>
       <a class="search" href="#planning"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>Voir le planning<span aria-hidden="true">›</span></a>
     </div>
     <h3 class="rowtitle">Nos cours</h3>
     <div class="carousel" id="carousel">
-      <a class="cc c1" href="#planning"><div class="art"><svg viewBox="0 0 200 110"><rect x="20" y="70" width="160" height="10" rx="5"/><rect x="58" y="60" width="60" height="10" rx="5" fill="#F2F1E8"/><path d="M172 70V44M164 44h16" stroke-width="6" stroke-linecap="round"/><path d="M26 80v14M174 80v14" stroke-width="6" stroke-linecap="round"/></svg></div><b>Reformer</b><span>Signature, Jumpboard, Abs &amp; Booty, Slow, Tower</span><em>Voir les cours</em></a>
-      <a class="cc c2" href="#planning"><div class="art"><svg viewBox="0 0 200 110"><rect x="30" y="80" width="140" height="8" rx="4"/><circle cx="140" cy="56" r="22" fill="#F2F1E8"/></svg></div><b>Au sol</b><span>Pilates au sol, Swiss Ball Flow</span><em>Voir les cours</em></a>
-      <a class="cc c3" href="#planning"><div class="art"><svg viewBox="0 0 200 110"><path d="M40 90c30-50 90-50 120 0" fill="none" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="32" r="10" fill="#F2F1E8"/></svg></div><b>Yoga &amp; mobilité</b><span>Yoga Vinyasa, Slow Flow &amp; Mobility</span><em>Voir les cours</em></a>
-      <a class="cc c4" href="#tarifs"><div class="art"><svg viewBox="0 0 200 110"><rect x="50" y="26" width="100" height="62" rx="10" fill="#F2F1E8"/><path d="M50 46h100" stroke-width="8"/></svg></div><b>Pack Découverte</b><span>3 séances Reformer ou 4 au sol, 55 €</span><em>Voir les tarifs</em></a>
+      <a class="cc c1" href="#planning"><div class="art"><img src="img/reformer.jpg" alt="Reformer du studio" loading="lazy"></div><b>Reformer</b><span>Signature, Jumpboard, Abs &amp; Booty, Slow, Tower</span><em>Voir les cours</em></a>
+      <a class="cc c2" href="#planning"><div class="art"><img src="img/sol.jpg" alt="Salle de Pilates au sol" loading="lazy"></div><b>Au sol</b><span>Pilates au sol, Swiss Ball Flow</span><em>Voir les cours</em></a>
+      <a class="cc c3" href="#planning"><div class="art"><img src="img/yoga.jpg" alt="Salle de yoga" loading="lazy"></div><b>Yoga &amp; mobilité</b><span>Yoga Vinyasa, Slow Flow &amp; Mobility</span><em>Voir les cours</em></a>
+      <a class="cc c4" href="#tarifs"><div class="art"><img src="img/salle.jpg" alt="Salle Reformer du studio" loading="lazy"></div><b>Pack Découverte</b><span>3 séances Reformer ou 4 au sol, 55 €</span><em>Voir les tarifs</em></a>
     </div>
     <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn small ghost" type="button" data-car="-1" aria-label="Précédent">‹</button><button class="btn small ghost" type="button" data-car="1" aria-label="Suivant">›</button></div>
+    <div class="install" id="installBox" hidden>
+      <img src="icon-192.png" alt="">
+      <div><b>Installez l'appli</b><p id="installTxt">Ajoutez Alyah à votre écran d'accueil.</p></div>
+      <button class="x" type="button" id="installClose" aria-label="Fermer">×</button>
+    </div>
     <div id="lastNews"></div>
   </div>
 </section>
@@ -139,14 +153,13 @@ textarea{min-height:120px;resize:vertical}
 <section class="view" id="v-studio">
   <div class="pad">
     <h2>Le studio</h2>
-    <p class="lead">Studio de Pilates Reformer, yoga et mobilité à Chaponost, Lyon Sud. 12 Reformers, petits groupes, tous niveaux.</p>
     <div class="grid2">
       <a class="tile" href="#cours"><b>Nos cours</b><span>Reformer, sol, yoga</span></a>
       <a class="tile" href="#tarifs"><b>Offres et tarifs</b><span>Packs, abonnements, cartes</span></a>
     </div>
     <div class="card">
       <h3>Infos pratiques</h3>
-      <p>5 route du Dôme, 69630 Chaponost<br><span class="muted">Parking gratuit</span></p>
+      <p>5 route du Dôme, 69630 Chaponost<br><span class="muted">À 2 minutes de la gare, parking privé gratuit, 1er étage sans ascenseur</span></p>
       <p>Téléphone : <a href="tel:+33487642133">04 87 64 21 33</a></p>
       <div class="row">
         <a class="btn small ghost" href="https://www.google.com/maps/search/?api=1&query=5+route+du+D%C3%B4me+69630+Chaponost">Itinéraire</a>
@@ -158,14 +171,10 @@ textarea{min-height:120px;resize:vertical}
       </div>
     </div>
     <div class="card">
-      <h3>L'équipe</h3>
-      <p><b>Audrey</b>, fondatrice et coach Pilates.</p>
-      <p><b>Cédric</b>, diététicien-nutritionniste diplômé, consultations nutrition.</p>
-    </div>
-    <div class="card">
-      <h3>L'équipe</h3>
-      <p><b>Audrey</b>, fondatrice et coach Pilates.</p>
-      <p><b>Cédric</b>, diététicien-nutritionniste diplômé, consultations nutrition.</p>
+      <h3>Bon à savoir</h3>
+      <details><summary>Quelle tenue prévoir ?</summary><p>Une tenue confortable, près du corps. Les chaussettes antidérapantes sont obligatoires, et en vente au studio.</p></details>
+      <details><summary>Comment fonctionnent les crédits ?</summary><p>Une séance Reformer coûte 2 crédits, une séance au sol 1,5 crédit. Cartes et abonnements sont valables sur toutes les disciplines.</p></details>
+      <details><summary>Puis-je annuler une séance ?</summary><p>Une annulation moins de 12 heures avant la séance entraîne sa perte. Si un créneau est complet, inscrivez-vous en liste d'attente.</p></details>
     </div>
     <button class="linklike" type="button" id="openAdmin">Espace gérante</button>
   </div>
@@ -401,6 +410,16 @@ if (ONESIGNAL_APP_ID) {
 }
 
 document.querySelectorAll("[data-car]").forEach(b => b.addEventListener("click", () => { const c = $("#carousel"); c.scrollBy({left: Number(b.dataset.car) * c.clientWidth * .8, behavior: "smooth"}); }));
+/* Aide à l'installation sur l'écran d'accueil */
+try {
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (!standalone && localStorage.getItem("alyah-install-hidden") !== "1") {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    $("#installTxt").textContent = ios ? "Touchez Partager puis « Sur l'écran d'accueil »." : "Menu ⋮ du navigateur puis « Installer l'application ».";
+    $("#installBox").hidden = false;
+  }
+} catch(e){}
+$("#installClose").addEventListener("click", () => { $("#installBox").hidden = true; try { localStorage.setItem("alyah-install-hidden","1"); } catch(e){} });
 renderNews(); show();
 }
 </script>
