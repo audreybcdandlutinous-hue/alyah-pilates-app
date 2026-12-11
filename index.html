@@ -4,39 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alyah Pilates</title>
-<meta name="claude:search" content="Application mobile installable d'un studio de Pilates Reformer : planning et réservation des cours, types de cours, offres et tarifs, actualités du studio et infos pratiques. Barre d'onglets en bas comme une appli de téléphone, tons sable et argile rosée, titres en serif élégant. Comprend un petit espace de gestion pour publier les actus.">
-<meta name="theme-color" content="#2e2622">
+<meta name="claude:search" content="Application mobile installable d'un studio de Pilates Reformer : planning et réservation des cours, types de cours, offres et tarifs, actualités du studio et infos pratiques. Barre d'onglets en bas comme une appli de téléphone, tons vert olive, vert lime et sable, police Poppins et logo du studio. Comprend un petit espace de gestion pour publier les actus.">
+<meta name="theme-color" content="#62633F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Alyah">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
 <style>
-/* VOICE: calme, doux, intimiste, comme le studio « cocon ».
-   IDEA: une carte de membre d'un studio, posée sur du lin.
-   PICTURE: arche de Reformer dessinée en SVG sur l'accueil ; le planning lui-même est l'image de son onglet.
-   COLOUR+TYPE: argile rosée dominante, lin, encre espresso, accent matcha ; Cormorant Garamond + Jost.
-   LAYOUT: appli mobile, en-tête fin, onglets en bas, une colonne, élargie jusqu'à 720px. */
-:root{color-scheme:light dark;
---bg:light-dark(#f6f1eb,#1d1816);--card:light-dark(#fffdfa,#28211e);--ink:light-dark(#2e2622,#f1e8e0);
---soft:light-dark(#6f625b,#b9aba2);--clay:light-dark(#d8b4a2,#6b4c40);--clay2:light-dark(#efdcd1,#3a2d28);
---matcha:light-dark(#6f7f4b,#a7b87c);--line:light-dark(#e6dbd1,#3b322e)}
+/* VOICE: calme, chaleureux, le « cocon » du studio, même charte que le site.
+   IDEA: le site Alyah dans la poche : bandeau olive, pastilles vert lime, cartes sable et ivoire, logo au trait.
+   PICTURE: le logo dans son médaillon blanc sur le bandeau olive ; le planning lui-même est l'image de son onglet.
+   COLOUR+TYPE: olive #62633F, lime #9AB847, lime clair #C5E07A, sable #D5D4C2, ivoire #F2F1E8, encre #2b2d1a ; Poppins.
+   LAYOUT: appli mobile, onglets en bas, une colonne jusqu'à 720px. */
+:root{color-scheme:light dark;--olive:#62633F;--lime:#9AB847;--lime2:#C5E07A;
+--bg:light-dark(#ffffff,#1d1e12);--card:light-dark(#F2F1E8,#2a2b1b);--ink:light-dark(#2b2d1a,#efefe6);
+--soft:light-dark(#5f604a,#c3c4ad);--clay:light-dark(#D5D4C2,#3a3b27);--clay2:light-dark(#D5D4C2,#3a3b27);
+--matcha:light-dark(#62633F,#C5E07A);--line:light-dark(#E6E4D6,#44452f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,9vw,48px)}h2{font-size:32px}h3{font-size:22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(26px,7vw,34px)}h2{font-size:28px;color:var(--matcha)}h3{font-size:19px;color:var(--matcha)}
 a{color:inherit}
 button,input,textarea{font:inherit}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
-padding:calc(env(safe-area-inset-top) + 10px) max(16px,4vw) 10px;background:var(--bg);border-bottom:1px solid var(--line)}
-.brand{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;letter-spacing:.02em;text-decoration:none}
-.brand small{display:block;font:500 12px Jost,sans-serif;color:var(--soft);letter-spacing:.04em}
+padding:calc(env(safe-area-inset-top) + 8px) max(16px,4vw) 8px;background:var(--olive);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:600;font-size:17px;line-height:1.2}
+.brand img{width:42px;height:42px;border-radius:50%;background:#fff;padding:2px}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--lime2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;
-background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+background:var(--lime);color:#2b2d1a;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--matcha);border:1.5px solid var(--matcha)}
 .btn.small{min-height:36px;padding:0 14px;font-size:14px}
 .btn:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--matcha);outline-offset:2px}
 main{max-width:720px;margin:0 auto;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -44,15 +45,16 @@ section.view{display:none}section.view.on{display:block;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){section.view.on{animation:none}}
 .pad{padding:22px max(16px,4vw)}
-.hero{background:var(--clay);padding:26px max(16px,4vw) 0;display:grid;gap:14px;overflow:hidden}
-.hero p{margin:0;color:var(--ink);max-width:34ch}
+.hero{background:var(--olive);color:#fff;text-align:center;justify-items:center;padding:26px max(16px,4vw) 34px;display:grid;gap:14px;overflow:hidden}
+.hero p{margin:0;color:#fff;max-width:34ch}.hero h1{color:#fff}.hero .tag{color:var(--lime2);font-weight:600}
+.medal{width:132px;height:132px;border-radius:50%;background:#fff;padding:4px;box-shadow:6px 6px 0 #4f5033}
 .hero svg{width:100%;height:auto;display:block;margin-top:4px}
 .lead{color:var(--soft);margin:8px 0 0}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;display:block;cursor:pointer;text-align:left;color:inherit}
-.tile b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}
+.tile{background:var(--clay);border:0;border-radius:24px;padding:16px;text-decoration:none;display:block;cursor:pointer;text-align:left;color:inherit}
+.tile b{display:block;font-size:17px;font-weight:600;color:var(--matcha)}
 .tile span{color:var(--soft);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.card{background:var(--card);border:0;border-radius:24px;padding:18px;margin-top:14px}
 .card p{margin:6px 0 0}
 .muted{color:var(--soft);font-size:14px}
 .embed{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
@@ -64,31 +66,30 @@ section.view{display:none}section.view.on{display:block;animation:in .35s ease}
 .list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list li:last-child{border:0}
 .price{white-space:nowrap;font-weight:600}
-.chip{display:inline-block;background:var(--clay2);border-radius:999px;padding:3px 10px;font-size:13px;margin:4px 6px 0 0}
-.news{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}
+.chip{display:inline-block;background:var(--lime2);color:#2b2d1a;border-radius:999px;padding:3px 10px;font-size:13px;margin:4px 6px 0 0}
+.news{background:var(--card);border:0;border-radius:24px;overflow:hidden;margin-top:14px}
 .news img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .news .in{padding:16px 18px}
 .news time{font-size:13px;color:var(--soft)}
 .news p{margin:8px 0 0;white-space:pre-line}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;min-height:56px;border:0;background:none;color:var(--soft);font-size:12px;cursor:pointer;text-decoration:none}
+background:var(--olive);padding-bottom:env(safe-area-inset-bottom)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;min-height:56px;border:0;background:none;color:#e2e2d4;font-size:12px;cursor:pointer;text-decoration:none}
 .tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.tab.on{color:var(--ink);font-weight:600}
-.tab.on svg{stroke:var(--matcha)}
+.tab.on{color:var(--lime2);font-weight:600}
 label{display:block;font-weight:500;margin-top:14px}
 input[type=text],input[type=password],textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
 textarea{min-height:120px;resize:vertical}
 .note{background:var(--clay2);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px}
 .adm-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .linklike{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:14px;padding:12px 0}
-.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--lime);color:#2b2d1a;font-weight:600;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.show{opacity:1}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#accueil">Alyah<small>Pilates · Chaponost</small></a>
+  <a class="brand" href="#accueil"><img src="logo.png" alt="">Alyah Pilates<small>Reformer · Chaponost</small></a>
   <a class="btn small" href="#planning">Réserver</a>
 </header>
 
@@ -96,22 +97,11 @@ textarea{min-height:120px;resize:vertical}
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
   <div class="hero">
-    <h1>Bouger. Respirer. Se retrouver.</h1>
+    <img class="medal" src="logo.png" alt="Alyah Pilates Reformer">
+    <h1>Bienvenue au studio</h1>
+    <p class="tag">Bouger. Respirer. Se retrouver.</p>
     <p>Studio de Pilates Reformer, yoga et mobilité à Chaponost, Lyon Sud. Petits groupes, tous niveaux, 12 Reformers, séances de 60 minutes.</p>
-    <svg viewBox="0 0 360 150" role="img" aria-label="Un Reformer sous une arche">
-      <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7de"/><stop offset="1" stop-color="#e9cbbb"/></linearGradient></defs>
-      <path d="M70 150V70a110 110 0 0 1 220 0v80z" fill="url(#g1)"/>
-      <path d="M70 150V70a110 110 0 0 1 220 0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
-      <ellipse cx="180" cy="142" rx="128" ry="7" fill="#2e2622" opacity=".12"/>
-      <rect x="66" y="112" width="228" height="12" rx="6" fill="#2e2622"/>
-      <rect x="120" y="100" width="82" height="13" rx="6" fill="#fffdfa"/>
-      <rect x="92" y="98" width="20" height="15" rx="4" fill="#6f7f4b"/>
-      <path d="M282 112V82" stroke="#2e2622" stroke-width="6" stroke-linecap="round"/>
-      <path d="M274 82h16" stroke="#2e2622" stroke-width="6" stroke-linecap="round"/>
-      <path d="M76 124v14M284 124v14" stroke="#2e2622" stroke-width="6" stroke-linecap="round"/>
-      <path d="M210 108l50-10" stroke="#6f625b" stroke-width="2"/>
-      <circle cx="215" cy="40" r="12" fill="#6f7f4b" opacity=".85"/>
-    </svg>
+    
   </div>
   <div class="pad">
     <div class="grid2">

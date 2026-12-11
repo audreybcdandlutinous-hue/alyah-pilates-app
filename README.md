@@ -7,4 +7,4 @@ Fichiers : index.html (l'appli), manifest.json + icônes (installation sur l'éc
 2. Hébergement (gratuit) : Netlify, Vercel ou GitHub Pages, avec par ex. app.alyah-pilates-reformer.fr.
 3. Actus partagées : un petit service de données + connexion sécurisée (ex. Supabase ou Firebase, offre gratuite). Remplace le code de démo 2026 et le stockage local.
 4. Notifications : compte OneSignal (gratuit jusqu'à 10 000 abonnés web), créer une app « Web », donner l'App ID → à coller dans ONESIGNAL_APP_ID.
-5. Charte : envoyer le logo (PNG/SVG) et les codes couleurs/polices exacts du site.
+5. Charte : reprise du site (olive, lime, sable, Poppins, logo).
