@@ -90,7 +90,7 @@ textarea{min-height:120px;resize:vertical}
 <body>
 <header class="top">
   <a class="brand" href="#accueil"><img src="logo.png" alt="">Alyah Pilates<small>Reformer · Chaponost</small></a>
-  <a class="btn small" href="#planning">Réserver</a>
+  <a class="btn small" href="#compte">Mon compte</a>
 </header>
 
 <main>
@@ -139,6 +139,15 @@ textarea{min-height:120px;resize:vertical}
     <h2>Planning</h2>
     <p class="lead">Choisissez votre cours, la réservation se fait avec votre compte MirandaFlow.</p>
     <div class="embed" data-src="https://www.mirandaflow.com/studio/alyah-pilates?planning=display&embed=yes" data-title="Planning Alyah Pilates"></div>
+  </div>
+</section>
+
+<!-- COMPTE -->
+<section class="view" id="v-compte">
+  <div class="pad">
+    <h2>Mon compte</h2>
+    <p class="lead">Connectez-vous à MirandaFlow pour réserver, voir vos crédits et vos séances.</p>
+    <div class="embed" data-src="https://www.mirandaflow.com/studio/alyah-pilates" data-title="Mon compte Alyah Pilates"></div>
   </div>
 </section>
 
@@ -254,7 +263,7 @@ textarea{min-height:120px;resize:vertical}
 /* ===== Réglages (à compléter pour la mise en ligne) ===== */
 const ONESIGNAL_APP_ID = "";   // fourni par OneSignal après création du compte
 const ADMIN_PIN = "2026";      // version de test uniquement ; en ligne : vrai compte sécurisé
-const VIEWS = ["accueil","planning","cours","tarifs","actus","admin"];
+const VIEWS = ["accueil","planning","compte","cours","tarifs","actus","admin"];
 const KEY = "alyah-news-v1";
 
 const $ = s => document.querySelector(s);
